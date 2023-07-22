@@ -6,6 +6,23 @@ sudo apt-get install janus janus-demos
 ```
 This will install janus v1.1.2-1 and it's corresponding demo files.
 
+Configure janus to use stun server.
+
+```bash
+sudo vim /etc/janus/janus.jcfg
+# In nat section add the following stun server
+# nat: {
+#       stun_server = "stun.l.google.com"
+#       stun_port=19302
+#       nice_debug = false
+#       #full_trickle = true
+#       #ice_lite = true
+#       #ice_tcp = true
+# }
+# Save the file and then restart janus
+sudo systemctl restart janus
+```
+
 Install nginx to act as reverse proxy to janus.
 
 On GCP, allow HTTP and HTTPS traffic to your VM instance.
@@ -17,6 +34,8 @@ Configure nginx to serve janus demo files.
 sudo vim /etc/nginx/sites-enabled/default
 # Configure to set root to /usr/share/janus/demos
 # Configure proxy for janus
+# Finally restart nginx
+sudo systemctl restart nginx
 ```
 
 ![image](https://github.com/josephlim94/janus_gst_client_py/assets/5723232/b0f1db1d-048f-45c9-bc86-ea94cee9b228)
@@ -43,8 +62,8 @@ else
 var token = null;
 var apisecret = null;
 
-var iceServers = [];
-// iceServers = [{ urls: "stun:stun.l.google.com:19302" }];
+// Use the same stun server as configured in janus config, unless you need otherwise.
+iceServers = [{ urls: "stun:stun.l.google.com:19302" }];
 ```
 
 Setup HTTPS to your nginx server as secure context is required to use `MediaDevices`.
