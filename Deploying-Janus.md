@@ -50,7 +50,13 @@ Set the server variable according to how nginx was configured.
 
 `token` and `apisecret` is not required unless you've configured janus for it in `/etc/janus/janus.jcfg`, but should still set it to null as the variable name will be referenced in demo js code.
 
-Configure ice server.
+Configure ice server. Find the iceServer parameter reference here: https://developer.mozilla.org/en-US/docs/Web/API/RTCIceServer/urls
+
+Setup HTTPS to your nginx server as secure context is required to use `MediaDevices`.
+
+Use Let's Encrypt. Install certbot, configure your DNS to point your domain name to your VM public IP, then pass that domain name to certbot. Yes a domain name is required.
+
+https://certbot.eff.org/instructions?ws=nginx&os=debianbuster
 
 ```js
 var server = null;
@@ -66,7 +72,9 @@ var apisecret = null;
 iceServers = [{ urls: "stun:stun.l.google.com:19302" }];
 ```
 
-Setup HTTPS to your nginx server as secure context is required to use `MediaDevices`.
+### Reference
+
+https://medium.com/good-robot/how-to-run-janus-on-a-google-cloud-compute-instance-and-build-your-own-webrtc-streaming-server-14144f9efb8
 
 ## Using Docker.
 
