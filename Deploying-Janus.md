@@ -1,4 +1,4 @@
-## Natively on Debian 11
+## Natively on GCP Debian 11 Compute Engine
 
 ```bash
 sudo apt-get update
@@ -8,7 +8,7 @@ This will install janus v1.1.2-1 and it's corresponding demo files.
 
 Install nginx to act as reverse proxy to janus.
 
-On GCP, enable HTTP and HTTPS to your VM instance.
+On GCP, allow HTTP and HTTPS traffic to your VM instance.
 
 ![image](https://github.com/josephlim94/janus_gst_client_py/assets/5723232/57d8692a-505c-4dfd-943f-4dec6f8537ec)
 
