@@ -40,6 +40,10 @@ sudo systemctl restart nginx
 
 ![image](https://github.com/josephlim94/janus_gst_client_py/assets/5723232/b0f1db1d-048f-45c9-bc86-ea94cee9b228)
 
+Also add the following to proxy websockets connection.
+
+![image](https://github.com/josephlim94/janus_gst_client_py/assets/5723232/66bc2bec-e94b-4ebc-90d6-a0baf51e1b9a)
+
 Get public IP from GCP and access it from browser. Should be able to open Janus demos page.
 
 ### Running Janus Echotest Demo
