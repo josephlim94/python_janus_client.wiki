@@ -1,4 +1,4 @@
-## Natively on GCP Debian 11 Compute Engine
+## Natively on GCP Debian 12 Compute Engine
 
 ```bash
 sudo apt-get update
