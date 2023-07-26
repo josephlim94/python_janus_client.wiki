@@ -31,6 +31,7 @@ On GCP, allow HTTP and HTTPS traffic to your VM instance.
 
 Configure nginx to serve janus demo files.
 ```shell
+sudo apt-get install nginx
 sudo vim /etc/nginx/sites-enabled/default
 # Configure to set root to /usr/share/janus/demos
 # Configure proxy for janus
