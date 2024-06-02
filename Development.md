@@ -1,6 +1,10 @@
 ## Run unit tests
 
-`python -m unittest discover test`
+Enable API secret.
+
+![image](https://github.com/josephlim94/python_janus_client/assets/5723232/32d41a99-0dba-45e7-93dc-4de25c8526c7)
+
+Run all tests: `python -m unittest discover test`
 
 ## Enable WebSockets
 
@@ -17,27 +21,19 @@ Admin API is located on a different port, so instead of exposing another port an
 
 Before that, first enable the Admin API.
 
-In Janus HTTP transport config:
-
-`sudo vim /etc/janus/janus.transport.http.jcfg`
+In Janus HTTP transport config: `sudo vim /etc/janus/janus.transport.http.jcfg`
 
 ![image](https://github.com/josephlim94/python_janus_client/assets/5723232/563bfd8b-67b9-4f5b-bb33-3c3cce6fce9c)
 
-In Janus WebSockets transport config:
-
-`sudo vim /etc/janus/janus.transport.websockets.jcfg`
+In Janus WebSockets transport config: `sudo vim /etc/janus/janus.transport.websockets.jcfg`
 
 ![image](https://github.com/josephlim94/python_janus_client/assets/5723232/c763360d-9daf-4786-8824-a91d660ae09c)
 
-Then in Nginx server config:
-
-`sudo vim /etc/nginx/sites-enabled/default`
+Then in Nginx server config: `sudo vim /etc/nginx/sites-enabled/default`
 
 ![image](https://github.com/josephlim94/python_janus_client/assets/5723232/ffdd3439-472b-4de0-9efc-4123cf1b1a9d)
 
-For package unit test purposes, enable `token_auth`.
-
-`sudo vim /etc/janus/janus.jcfg`
+For Admin API unit test purposes, enable `token_auth`: `sudo vim /etc/janus/janus.jcfg`
 
 ![image](https://github.com/josephlim94/python_janus_client/assets/5723232/c8050882-0c8b-4b32-83e6-eb8c21bf2344)
 
