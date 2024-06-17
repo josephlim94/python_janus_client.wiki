@@ -1,3 +1,7 @@
+## Create Virtual Environment
+
+This project uses `poetry` to manage it's virtual environment. Install it here: https://python-poetry.org/ .
+
 ## Run unit tests
 
 Enable API secret.
@@ -5,6 +9,8 @@ Enable API secret.
 ![image](https://github.com/josephlim94/python_janus_client/assets/5723232/32d41a99-0dba-45e7-93dc-4de25c8526c7)
 
 Run all tests: `python -m unittest discover test`
+
+> **_NOTE:_**  The unit tests depend on some media files which is not committed into the repo, and I only have them locally. I'm still looking for a solution for this problem.
 
 ## Enable WebSockets
 
