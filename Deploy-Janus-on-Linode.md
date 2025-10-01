@@ -24,3 +24,14 @@ Useful Info:
 
 Install nginx to act as reverse proxy to Janus.
 
+```bash
+sudo apt-get install nginx
+curl 0.0.0.0  # This should return some html
+
+sudo vim /etc/nginx/sites-enabled/default
+# Configure to set root to /usr/share/janus/demos
+# Finally restart nginx
+sudo systemctl restart nginx
+curl 0.0.0.0  # This should return some longer html with the title "About Janus"
+```
+<img width="373" height="104" alt="image" src="https://github.com/user-attachments/assets/869abebc-1cd0-4c15-85f8-020af3dda7c5" />
