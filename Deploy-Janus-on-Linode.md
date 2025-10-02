@@ -22,7 +22,11 @@ Useful Info:
 
 ## Serve Janus to public
 
-Install nginx to act as reverse proxy to Janus.
+Directly serve it on public IP. Edit `/etc/janus/janus.jcfg` and set `interface = "0.0.0.0"`:
+
+<img width="739" height="138" alt="image" src="https://github.com/user-attachments/assets/15a5c05a-85bb-4e02-9972-d99642c08b6d" />
+
+Install nginx to serve static files for janus demos.
 
 ```bash
 sudo apt-get install nginx
