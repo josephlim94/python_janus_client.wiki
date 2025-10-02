@@ -39,3 +39,11 @@ sudo systemctl restart nginx
 curl 0.0.0.0  # This should return some longer html with the title "About Janus"
 ```
 <img width="373" height="104" alt="image" src="https://github.com/user-attachments/assets/869abebc-1cd0-4c15-85f8-020af3dda7c5" />
+
+Use Certbot to setup SSL.
+
+```bash
+sudo apt update
+sudo apt install certbot python3-certbot-nginx
+sudo certbot --nginx -d yourdomain.com
+```
