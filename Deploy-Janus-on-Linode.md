@@ -26,6 +26,12 @@ Directly serve it on public IP. Edit `/etc/janus/janus.jcfg` and set `interface 
 
 <img width="739" height="138" alt="image" src="https://github.com/user-attachments/assets/15a5c05a-85bb-4e02-9972-d99642c08b6d" />
 
+Configure firewall to open port for Janus.
+
+<img width="1243" height="42" alt="image" src="https://github.com/user-attachments/assets/a1bbe5be-4f92-4180-9265-4e154ef87fd2" />
+
+## Serve Janus demos
+
 Install nginx to serve static files for janus demos.
 
 ```bash
