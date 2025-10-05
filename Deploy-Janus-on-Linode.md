@@ -53,3 +53,28 @@ sudo apt update
 sudo apt install certbot python3-certbot-nginx
 sudo certbot --nginx -d yourdomain.com
 ```
+
+## Configure
+
+These are configurations done for this Python client test server. We do not configure HTTPS because that is a transport specific feature. We test Websockets as a convenience for users, but also don't test Websockets Secure.
+
+In `/etc/janus/janus.jcfg`:
+- Set interface to "0.0.0.0"
+- Set apisecret
+- Enable token_auth
+- Set admin_secret
+
+In `/etc/janus/janus.transport.http.jcfg`:
+- Set base_path
+- Set http to true
+- Set https to false
+- Set port
+- Set admin_base_path, admin_http, admin_port and admin_https
+- Ignore certificates
+
+In `/etc/janus/janus.transport.websockets.jcfg`:
+- Set ws to true
+- Set wss to false
+- Set port
+- Set admin_ws, admin_ws_port and admin_wss
+- Ignore certificates
