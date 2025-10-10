@@ -20,6 +20,23 @@ Useful Info:
 - Configuration files in `/etc/janus`
 - Demo files in `/usr/share/janus/demos`
 
+Configure Janus to use stun server. If I don't do this, intermittently Janus might not reply with an answer after I send an offer.
+
+```bash
+sudo vim /etc/janus/janus.jcfg
+# In nat section add the following stun server
+# nat: {
+#       stun_server = "stun.l.google.com"
+#       stun_port=19302
+#       nice_debug = false
+#       #full_trickle = true
+#       #ice_lite = true
+#       #ice_tcp = true
+# }
+# Save the file and then restart janus
+sudo systemctl restart janus
+```
+
 ## Serve Janus to public
 
 Directly serve it on public IP. Edit `/etc/janus/janus.jcfg` and set `interface = "0.0.0.0"`:
